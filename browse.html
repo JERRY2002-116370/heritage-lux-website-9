@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browse Collection — Heritage Lux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">Heritage<span>Lux</span></a>
+    <nav class="nav" id="nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="browse.html" class="nav-link active">Browse</a>
+      <a href="index.html#how" class="nav-link">How It Works</a>
+      <a href="index.html#artisans" class="nav-link">Artisans</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn cart-btn" onclick="toggleCart()" title="Cart">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="badge" id="cart-badge" style="display:none">0</span>
+      </button>
+      <div id="user-menu" style="display:none">
+        <button class="avatar-btn" onclick="toggleUserMenu()">
+          <span id="user-initial">U</span>
+        </button>
+        <div class="user-dropdown" id="user-dropdown">
+          <p id="user-name-label"></p>
+          <a href="#">My Rentals</a>
+          <a href="#" onclick="logout()">Sign Out</a>
+        </div>
+      </div>
+      <div id="auth-btns">
+        <a href="login.html" class="btn btn-outline-sm">Sign In</a>
+        <a href="login.html?mode=signup" class="btn btn-gold-sm">Join Free</a>
+      </div>
+      <button class="hamburger" onclick="toggleNav()" id="hamburger">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- PAGE BANNER -->
+<div class="page-banner">
+  <div class="container">
+    <p class="breadcrumb"><a href="index.html">Home</a> › Browse</p>
+    <h1>Nigerian Cultural Attire</h1>
+    <p style="color:rgba(250,246,239,0.7);margin-top:8px">Authentic pieces for every ceremony and celebration</p>
+  </div>
+  <div class="weave-bar"></div>
+</div>
+
+<!-- BROWSE LAYOUT -->
+<div class="container browse-wrap">
+  <!-- FILTERS -->
+  <aside class="filters">
+    <h3>Filter</h3>
+
+    <div class="filter-section">
+      <h4>Category</h4>
+      <label class="filter-opt"><input type="radio" name="cat" value="all" checked onchange="applyFilters()"> All Pieces</label>
+      <label class="filter-opt"><input type="radio" name="cat" value="agbada" onchange="applyFilters()"> Agbada</label>
+      <label class="filter-opt"><input type="radio" name="cat" value="asooke" onchange="applyFilters()"> Aso-Oke</label>
+      <label class="filter-opt"><input type="radio" name="cat" value="ankara" onchange="applyFilters()"> Ankara</label>
+      <label class="filter-opt"><input type="radio" name="cat" value="isiagu" onchange="applyFilters()"> Isiagu</label>
+      <label class="filter-opt"><input type="radio" name="cat" value="kaftan" onchange="applyFilters()"> Kaftan</label>
+      <label class="filter-opt"><input type="radio" name="cat" value="accessories" onchange="applyFilters()"> Accessories</label>
+    </div>
+
+    <div class="filter-section">
+      <h4>Gender</h4>
+      <label class="filter-opt"><input type="checkbox" value="male" onchange="applyFilters()"> Men's</label>
+      <label class="filter-opt"><input type="checkbox" value="female" onchange="applyFilters()"> Women's</label>
+      <label class="filter-opt"><input type="checkbox" value="unisex" onchange="applyFilters()"> Unisex</label>
+    </div>
+
+    <div class="filter-section">
+      <h4>Price per day</h4>
+      <div class="price-range">
+        <input type="range" id="max-price" min="1000" max="30000" value="30000" step="500" oninput="updatePriceLabel(this.value);applyFilters()">
+        <p>Up to ₦<span id="price-label">30,000</span></p>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <h4>Occasion</h4>
+      <label class="filter-opt"><input type="checkbox" value="wedding" onchange="applyFilters()"> Wedding</label>
+      <label class="filter-opt"><input type="checkbox" value="ceremony" onchange="applyFilters()"> Ceremony</label>
+      <label class="filter-opt"><input type="checkbox" value="graduation" onchange="applyFilters()"> Graduation</label>
+      <label class="filter-opt"><input type="checkbox" value="burial" onchange="applyFilters()"> Burial</label>
+      <label class="filter-opt"><input type="checkbox" value="festival" onchange="applyFilters()"> Festival</label>
+    </div>
+
+    <button class="btn btn-ghost btn-block" onclick="resetFilters()" style="margin-top:8px">Reset Filters</button>
+  </aside>
+
+  <!-- RESULTS -->
+  <main class="results">
+    <!-- CHIPS -->
+    <div class="chip-row" id="chip-row">
+      <button class="chip active" onclick="setCategory('all',this)">All</button>
+      <button class="chip" onclick="setCategory('agbada',this)">Agbada</button>
+      <button class="chip" onclick="setCategory('asooke',this)">Aso-Oke</button>
+      <button class="chip" onclick="setCategory('ankara',this)">Ankara</button>
+      <button class="chip" onclick="setCategory('isiagu',this)">Isiagu</button>
+      <button class="chip" onclick="setCategory('kaftan',this)">Kaftan</button>
+      <button class="chip" onclick="setCategory('accessories',this)">Accessories</button>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+      <p class="result-count" id="result-count"></p>
+      <div class="toolbar-right">
+        <input type="text" class="search-input" placeholder="🔍 Search attire..." id="search-input" oninput="applyFilters()">
+        <select id="sort-select" onchange="applyFilters()">
+          <option value="default">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="products-grid" id="browse-grid"></div>
+    <p id="no-results" style="display:none;text-align:center;padding:60px 20px;color:var(--ink-400)">No pieces match your filters. Try adjusting them.</p>
+  </main>
+</div>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="drawer-head">
+    <h3>Your Rental Basket</h3>
+    <button onclick="closeCart()">✕</button>
+  </div>
+  <div class="drawer-body" id="cart-body"></div>
+  <div class="drawer-foot" id="cart-foot"></div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-bottom" style="padding:24px 0">
+    <p>© 2026 Heritage Lux 🇳🇬 — <a href="index.html" style="color:var(--gold)">Back to home</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+<script>
+  initHeader();
+  renderBrowseProducts();
+
+  // Set category from URL param
+  const p = new URLSearchParams(window.location.search);
+  if (p.get('cat')) setCategory(p.get('cat'));
+</script>
+</body>
+</html>
